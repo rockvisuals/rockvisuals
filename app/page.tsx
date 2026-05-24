@@ -440,7 +440,7 @@ function GraduationSection({ onImageClick }: { onImageClick: (url: string) => vo
         if (data.resources && data.resources.length > 0) {
           setPortfolio(data.resources.map((r: any) => ({
             id: r.public_id,
-            category: r.tags.find((t: string) => t !== 'graduation') || 'Other',
+            category: (r.tags || []).find((t: string) => t !== 'graduation') || 'Other',
             img: r.secure_url
           })));
         } else {
@@ -528,7 +528,7 @@ function GeneralPortfolioSection({ onImageClick }: { onImageClick: (url: string)
         if (data.resources && data.resources.length > 0) {
           setPortfolio(data.resources.map((r: any) => ({
             id: r.public_id,
-            category: r.tags.find((t: string) => t !== 'portfolio') || 'Photography',
+            category: (r.tags || []).find((t: string) => t !== 'portfolio') || 'Photography',
             img: r.secure_url
           })));
         } else {

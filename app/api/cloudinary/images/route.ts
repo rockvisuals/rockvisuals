@@ -21,6 +21,7 @@ export async function GET(request: Request) {
     const { resources } = await cloudinary.search
       .expression(expression)
       .sort_by('created_at', 'desc')
+      .with_field('tags')
       .max_results(50)
       .execute();
 

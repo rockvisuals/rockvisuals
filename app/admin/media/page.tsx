@@ -100,7 +100,7 @@ export default function MediaLibrary() {
                 
                 <div className="absolute inset-0 bg-green-950/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4">
                   <div className="flex flex-wrap justify-center gap-2 mb-4">
-                    {img.tags.map(tag => (
+                    {(img.tags || []).map(tag => (
                       <span key={tag} className="bg-green-900/20 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">
                         {tag}
                       </span>
