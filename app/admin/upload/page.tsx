@@ -76,24 +76,24 @@ export default function AdminUpload() {
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-12">
       <div>
-        <h1 className="text-3xl font-serif font-bold text-emerald-950 mb-2">Upload Media</h1>
-        <p className="text-neutral-500">Publish new images directly to your website portfolio.</p>
+        <h1 className="text-3xl font-serif font-bold text-white mb-2">Upload Media</h1>
+        <p className="text-white/70">Publish new images directly to your website portfolio.</p>
       </div>
 
-      <div className="bg-white rounded-3xl p-8 md:p-10 shadow-sm border border-neutral-100">
+      <div className="bg-green-900 rounded-3xl p-8 md:p-10 shadow-sm border border-green-800/50">
         
         {/* Type Selection */}
-        <div className="mb-8 p-1 bg-neutral-100 rounded-xl flex">
+        <div className="mb-8 p-1 bg-green-900 rounded-xl flex">
           <button 
             type="button"
-            className={`flex-1 py-3 text-sm font-bold rounded-lg transition-all ${isGraduation ? 'bg-white text-emerald-950 shadow-sm' : 'text-neutral-500 hover:text-emerald-950'}`}
+            className={`flex-1 py-3 text-sm font-bold rounded-lg transition-all ${isGraduation ? 'bg-green-900 text-white shadow-sm' : 'text-white/70 hover:text-white'}`}
             onClick={() => { setIsGraduation(true); setCategory(CATEGORIES.graduation[0]); }}
           >
             Graduation Portfolio
           </button>
           <button 
             type="button"
-            className={`flex-1 py-3 text-sm font-bold rounded-lg transition-all ${!isGraduation ? 'bg-white text-emerald-950 shadow-sm' : 'text-neutral-500 hover:text-emerald-950'}`}
+            className={`flex-1 py-3 text-sm font-bold rounded-lg transition-all ${!isGraduation ? 'bg-green-900 text-white shadow-sm' : 'text-white/70 hover:text-white'}`}
             onClick={() => { setIsGraduation(false); setCategory(CATEGORIES.portfolio[0]); }}
           >
             General Portfolio
@@ -102,7 +102,7 @@ export default function AdminUpload() {
 
         {/* Category Selection */}
         <div className="mb-8">
-          <label className="block text-sm font-semibold text-emerald-950 mb-3">Select Specific Category</label>
+          <label className="block text-sm font-semibold text-white mb-3">Select Specific Category</label>
           <div className="flex flex-wrap gap-3">
             {(isGraduation ? CATEGORIES.graduation : CATEGORIES.portfolio).map(cat => (
               <button
@@ -111,8 +111,8 @@ export default function AdminUpload() {
                 onClick={() => setCategory(cat)}
                 className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all border ${
                   category === cat 
-                    ? 'bg-emerald-950 border-emerald-950 text-amber-500 shadow-md' 
-                    : 'bg-white border-neutral-200 text-neutral-600 hover:border-emerald-950/30 hover:bg-neutral-50'
+                    ? 'bg-green-950 border-green-950 text-yellow-500 shadow-md' 
+                    : 'bg-green-900 border-green-800 text-white/80 hover:border-green-950/30 hover:bg-green-950'
                 }`}
               >
                 {cat}
@@ -123,16 +123,16 @@ export default function AdminUpload() {
 
         {/* File Dropzone / Preview */}
         <div className="mb-8">
-          <label className="block text-sm font-semibold text-emerald-950 mb-3">Image File</label>
+          <label className="block text-sm font-semibold text-white mb-3">Image File</label>
           
           {!previewUrl ? (
             <button 
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full h-64 border-2 border-dashed border-neutral-300 rounded-2xl flex flex-col items-center justify-center gap-4 text-neutral-500 hover:bg-neutral-50 hover:border-amber-500 hover:text-emerald-950 transition-all cursor-pointer group"
+              className="w-full h-64 border-2 border-dashed border-green-700 rounded-2xl flex flex-col items-center justify-center gap-4 text-white/70 hover:bg-green-950 hover:border-yellow-500 hover:text-white transition-all cursor-pointer group"
             >
-              <div className="w-16 h-16 rounded-full bg-neutral-100 flex items-center justify-center group-hover:bg-amber-100 transition-colors">
-                <UploadCloud className="w-8 h-8 group-hover:text-amber-600" />
+              <div className="w-16 h-16 rounded-full bg-green-900 flex items-center justify-center group-hover:bg-yellow-900 transition-colors">
+                <UploadCloud className="w-8 h-8 group-hover:text-yellow-600" />
               </div>
               <div className="text-center">
                 <p className="font-semibold text-lg">Click to browse files</p>
@@ -140,13 +140,13 @@ export default function AdminUpload() {
               </div>
             </button>
           ) : (
-            <div className="relative w-full h-64 bg-neutral-100 rounded-2xl overflow-hidden border border-neutral-200">
+            <div className="relative w-full h-64 bg-green-900 rounded-2xl overflow-hidden border border-green-800">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={previewUrl} alt="Preview" className="w-full h-full object-contain" />
               <button 
                 type="button"
                 onClick={clearSelection}
-                className="absolute top-4 right-4 w-10 h-10 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-red-600 transition-colors"
+                className="absolute top-4 right-4 w-10 h-10 bg-yellow-600 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-yellow-700 transition-colors"
                 disabled={uploading}
               >
                 <X className="w-5 h-5" />
@@ -164,9 +164,9 @@ export default function AdminUpload() {
         </div>
 
         {/* Feedback Messages */}
-        {error && <div className="mb-6 p-4 bg-red-50 text-red-600 rounded-xl border border-red-100 text-sm font-semibold">{error}</div>}
+        {error && <div className="mb-6 p-4 bg-green-800 text-yellow-500 rounded-xl border border-yellow-500 text-sm font-semibold">{error}</div>}
         {successMessage && (
-          <div className="mb-6 p-4 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-100 text-sm font-semibold flex items-center gap-2">
+          <div className="mb-6 p-4 bg-green-800 text-yellow-500 rounded-xl border border-green-800 text-sm font-semibold flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5" /> {successMessage}
           </div>
         )}
@@ -175,7 +175,7 @@ export default function AdminUpload() {
         <button
           onClick={handleUpload}
           disabled={!file || uploading}
-          className="w-full bg-amber-500 text-emerald-950 font-bold text-lg rounded-xl py-4 hover:bg-amber-400 focus:ring-4 focus:ring-amber-500/30 transition-all shadow-lg shadow-amber-500/20 disabled:opacity-50 flex items-center justify-center gap-2"
+          className="w-full bg-yellow-500 text-white font-bold text-lg rounded-xl py-4 hover:bg-yellow-400 focus:ring-4 focus:ring-yellow-500/30 transition-all shadow-lg shadow-yellow-500/20 disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {uploading ? (
             <><Loader2 className="w-6 h-6 animate-spin" /> Publishing...</>

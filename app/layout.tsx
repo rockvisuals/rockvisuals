@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import { Inter, Playfair_Display } from 'next/font/google';
 import './globals.css'; // Global styles
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
-const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-serif' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-serif', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Rock Visuals | Photography & Videography in Mulanje',
@@ -22,22 +22,12 @@ export const metadata: Metadata = {
     description: 'We capture your best moments. Photography, Videography, Graphic Design & Printing in Mulanje.',
     url: 'https://rockvisuals.com',
     siteName: 'Rock Visuals',
-    images: [
-      {
-        url: 'https://picsum.photos/seed/rockhero/1200/630',
-        width: 1200,
-        height: 630,
-        alt: 'Rock Visuals Portfolio',
-      },
-    ],
-    locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Rock Visuals | Photography & Videography',
     description: 'Professional Photography & Videography by Peter Kalipinde in Mulanje, Malawi.',
-    images: ['https://picsum.photos/seed/rockhero/1200/630'],
   },
   robots: {
     index: true,
@@ -54,8 +44,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} scroll-smooth`}>
-      <body className="font-sans text-gray-900 antialiased selection:bg-amber-500 selection:text-white" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${playfair.variable} scroll-smooth`} suppressHydrationWarning>
+      <body className="font-sans text-white bg-green-950 antialiased selection:bg-yellow-500 selection:text-white" suppressHydrationWarning>
         {children}
       </body>
     </html>

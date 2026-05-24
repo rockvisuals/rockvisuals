@@ -22,24 +22,24 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 flex font-sans selection:bg-amber-500 selection:text-white">
+    <div className="min-h-screen bg-green-950 flex font-sans selection:bg-yellow-500 selection:text-white">
       {/* Mobile Sidebar Overlay */}
       {mobileOpen && (
         <div 
-          className="fixed inset-0 bg-emerald-950/50 z-40 md:hidden" 
+          className="fixed inset-0 bg-green-950/50 z-40 md:hidden" 
           onClick={() => setMobileOpen(false)} 
         />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`fixed md:sticky top-0 left-0 z-50 h-screen w-64 bg-emerald-950 text-white p-6 transform transition-transform duration-300 flex flex-col ${
+        className={`fixed md:sticky top-0 left-0 z-50 h-screen w-64 bg-green-950 text-white p-6 transform transition-transform duration-300 flex flex-col ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
         <div className="flex items-center justify-between mb-12">
           <Link href="/" className="flex items-center gap-2 group">
-            <Camera className="w-8 h-8 text-amber-500 group-hover:rotate-12 transition-transform" />
+            <Camera className="w-8 h-8 text-yellow-500 group-hover:rotate-12 transition-transform" />
             <span className="font-serif font-bold tracking-widest text-lg">ROCK VISUALS</span>
           </Link>
           <button className="md:hidden text-white" onClick={() => setMobileOpen(false)}>
@@ -57,8 +57,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 href={item.href}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
                   isActive 
-                    ? 'bg-amber-500 text-emerald-950 font-bold' 
-                    : 'text-emerald-100/70 hover:bg-white/10 hover:text-white font-medium'
+                    ? 'bg-yellow-500 text-white font-bold' 
+                    : 'text-white/70 hover:bg-green-900/10 hover:text-white font-medium'
                 }`}
                 onClick={() => setMobileOpen(false)}
               >
@@ -72,7 +72,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="pt-8 border-t border-white/10 mt-auto">
           <button 
             onClick={handleLogout}
-            className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-emerald-100/70 hover:bg-red-500/10 hover:text-red-400 font-medium transition-colors"
+            className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-white/70 hover:bg-yellow-500/10 hover:text-yellow-500 font-medium transition-colors"
           >
             <LogOut className="w-5 h-5" />
             Log Out
@@ -83,22 +83,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Main Content */}
       <main className="flex-1 flex flex-col min-h-screen max-w-full overflow-hidden">
         {/* Top Header */}
-        <header className="bg-white border-b border-neutral-200 p-4 flex items-center justify-between md:justify-end sticky top-0 z-30">
+        <header className="bg-green-900 border-b border-green-800 p-4 flex items-center justify-between md:justify-end sticky top-0 z-30">
           <button 
-            className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-emerald-50 text-emerald-950"
+            className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-green-800 text-white"
             onClick={() => setMobileOpen(true)}
           >
             <Menu className="w-5 h-5" />
           </button>
           
           <div className="flex items-center gap-4">
-            <span className="text-sm font-semibold text-emerald-950 bg-neutral-100 px-3 py-1.5 rounded-full border border-neutral-200">
+            <span className="text-sm font-semibold text-white bg-green-900 px-3 py-1.5 rounded-full border border-green-800">
               Admin / Peter K.
             </span>
             <Link 
               href="/" 
               target="_blank"
-              className="text-sm font-medium text-amber-600 hover:text-amber-500 transition-colors"
+              className="text-sm font-medium text-yellow-600 hover:text-yellow-500 transition-colors"
             >
               View Live Site &rarr;
             </Link>

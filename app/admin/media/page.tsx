@@ -62,14 +62,14 @@ export default function MediaLibrary() {
     <div className="max-w-6xl mx-auto space-y-8 pb-12">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-3xl font-serif font-bold text-emerald-950 mb-2">Media Library</h1>
-          <p className="text-neutral-500">Manage images currently published on your website.</p>
+          <h1 className="text-3xl font-serif font-bold text-white mb-2">Media Library</h1>
+          <p className="text-white/70">Manage images currently published on your website.</p>
         </div>
 
         <select 
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
-          className="bg-white border border-neutral-200 rounded-xl px-4 py-3 font-semibold text-emerald-950 focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-sm"
+          className="bg-green-900 border border-green-800 rounded-xl px-4 py-3 font-semibold text-white focus:outline-none focus:ring-2 focus:ring-yellow-500 shadow-sm"
         >
           <option value="All">All Images</option>
           <option value="graduation">Graduation</option>
@@ -77,31 +77,31 @@ export default function MediaLibrary() {
         </select>
       </div>
 
-      <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-neutral-100 min-h-[60vh]">
+      <div className="bg-green-900 rounded-3xl p-6 md:p-8 shadow-sm border border-green-800/50 min-h-[60vh]">
         {loading ? (
-          <div className="h-64 flex flex-col items-center justify-center text-emerald-950/50 gap-4">
-            <Loader2 className="w-10 h-10 animate-spin text-amber-500" />
+          <div className="h-64 flex flex-col items-center justify-center text-white/50 gap-4">
+            <Loader2 className="w-10 h-10 animate-spin text-yellow-500" />
             <p className="font-semibold">Loading media...</p>
           </div>
         ) : images.length === 0 ? (
-           <div className="h-64 flex flex-col items-center justify-center text-emerald-950/50 gap-4">
-             <div className="w-20 h-20 bg-neutral-50 rounded-full flex items-center justify-center">
-                <ImageIcon className="w-10 h-10 text-neutral-300" />
+           <div className="h-64 flex flex-col items-center justify-center text-white/50 gap-4">
+             <div className="w-20 h-20 bg-green-950 rounded-full flex items-center justify-center">
+                <ImageIcon className="w-10 h-10 text-white/50" />
              </div>
-             <p className="font-semibold text-lg text-neutral-600">No images found</p>
-             <p className="text-sm text-neutral-400">Upload some images to see them here.</p>
+             <p className="font-semibold text-lg text-white/80">No images found</p>
+             <p className="text-sm text-white/60">Upload some images to see them here.</p>
            </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {images.map(img => (
-              <div key={img.public_id} className="group relative aspect-square bg-neutral-100 rounded-2xl overflow-hidden border border-neutral-200">
+              <div key={img.public_id} className="group relative aspect-square bg-green-900 rounded-2xl overflow-hidden border border-green-800">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img.secure_url} alt="Published media" className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-500" loading="lazy" />
                 
-                <div className="absolute inset-0 bg-emerald-950/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4">
+                <div className="absolute inset-0 bg-green-950/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4">
                   <div className="flex flex-wrap justify-center gap-2 mb-4">
                     {img.tags.map(tag => (
-                      <span key={tag} className="bg-white/20 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">
+                      <span key={tag} className="bg-green-900/20 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">
                         {tag}
                       </span>
                     ))}
@@ -109,7 +109,7 @@ export default function MediaLibrary() {
                   <button 
                     onClick={() => handleDelete(img.public_id)}
                     disabled={deletingId === img.public_id}
-                    className="p-3 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors shadow-lg disabled:opacity-50"
+                    className="p-3 bg-yellow-600 text-white rounded-full hover:bg-yellow-700 transition-colors shadow-lg disabled:opacity-50"
                     title="Delete Image"
                   >
                     {deletingId === img.public_id ? <Loader2 className="w-5 h-5 animate-spin" /> : <Trash2 className="w-5 h-5" />}
