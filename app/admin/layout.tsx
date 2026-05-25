@@ -9,6 +9,7 @@ const SIDEBAR_ITEMS = [
   { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
   { label: 'Media Library', href: '/admin/media', icon: ImageIcon },
   { label: 'Upload New', href: '/admin/upload', icon: Upload },
+  { label: 'Pricing', href: '/admin/pricing', icon: Settings },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
